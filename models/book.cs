@@ -22,5 +22,7 @@ namespace Constantinescu_Daniela_Lab2.models
 
         public int? AuthorID { get; set; }
         public Authors? Author { get; set; }
+
+        public ICollection<BookCategory>? BookCategories { get; set; }
     }
 }

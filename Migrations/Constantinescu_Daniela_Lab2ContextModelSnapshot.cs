@@ -40,6 +40,46 @@ namespace Constantinescu_Daniela_Lab2.Migrations
                     b.ToTable("Authors");
                 });
 
+            modelBuilder.Entity("Constantinescu_Daniela_Lab2.models.BookCategory", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<int>("BookID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CategoryID")
+                        .HasColumnType("int");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("BookID");
+
+                    b.HasIndex("CategoryID");
+
+                    b.ToTable("BookCategory");
+                });
+
+            modelBuilder.Entity("Constantinescu_Daniela_Lab2.models.Category", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("CategoryName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("Category");
+                });
+
             modelBuilder.Entity("Constantinescu_Daniela_Lab2.models.Publisher", b =>
                 {
                     b.Property<int>("ID")
@@ -90,6 +130,25 @@ namespace Constantinescu_Daniela_Lab2.Migrations
                     b.ToTable("book");
                 });
 
+            modelBuilder.Entity("Constantinescu_Daniela_Lab2.models.BookCategory", b =>
+                {
+                    b.HasOne("Constantinescu_Daniela_Lab2.models.book", "Book")
+                        .WithMany("BookCategories")
+                        .HasForeignKey("BookID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Constantinescu_Daniela_Lab2.models.Category", "Category")
+                        .WithMany("BookCategories")
+                        .HasForeignKey("CategoryID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+
+                    b.Navigation("Category");
+                });
+
             modelBuilder.Entity("Constantinescu_Daniela_Lab2.models.book", b =>
                 {
                     b.HasOne("Constantinescu_Daniela_Lab2.models.Authors", "Author")
@@ -110,9 +169,19 @@ namespace Constantinescu_Daniela_Lab2.Migrations
                     b.Navigation("Books");
                 });
 
+            modelBuilder.Entity("Constantinescu_Daniela_Lab2.models.Category", b =>
+                {
+                    b.Navigation("BookCategories");
+                });
+
             modelBuilder.Entity("Constantinescu_Daniela_Lab2.models.Publisher", b =>
                 {
                     b.Navigation("Books");
+                });
+
+            modelBuilder.Entity("Constantinescu_Daniela_Lab2.models.book", b =>
+                {
+                    b.Navigation("BookCategories");
                 });
 #pragma warning restore 612, 618
         }

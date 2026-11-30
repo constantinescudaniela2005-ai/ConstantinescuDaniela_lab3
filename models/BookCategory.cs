@@ -1,0 +1,11 @@
+﻿namespace Constantinescu_Daniela_Lab2.models
+{
+    public class BookCategory
+    {
+        public int ID { get; set; }
+        public int BookID { get; set; }
+        public book Book { get; set; }
+        public int CategoryID { get; set; }
+        public Category Category { get; set; }
+    }
+}

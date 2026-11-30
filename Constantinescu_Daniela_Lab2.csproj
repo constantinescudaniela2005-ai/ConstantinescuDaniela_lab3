@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <Folder Include="Pages\AuthorsPages\" />
+    <Folder Include="Pages\CategoryPages\" />
   </ItemGroup>
 
 </Project>

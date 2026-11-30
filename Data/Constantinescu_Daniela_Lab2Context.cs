@@ -6,4 +6,6 @@ public class Constantinescu_Daniela_Lab2Context(DbContextOptions<Constantinescu_
     public DbSet<book> book { get; set; } = default!;
     public DbSet<Publisher> Publisher { get; set; } = default!;
     public DbSet<Authors> Authors { get; set; } = default!;
+    public DbSet<Category> Category { get; set; } = default!;
+    public DbSet<BookCategory> BookCategory { get; set; } = default!;
 }
